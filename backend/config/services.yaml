@@ -21,3 +21,20 @@ services:
 
     # add more service definitions when explicit configuration is needed
     # please note that last definitions always *replace* previous ones
+
+    # Az összes entitymanagert megadjuk, ami kellhet
+    app.db:
+        class: App\Service\Db
+        arguments:
+            $entityManagers:
+              [
+                  app: "@doctrine.orm.app_entity_manager"
+              ]
+
+    App\Service\Db: "@app.db"
+
+    # minden repositoryt regisztrálnunk kell serviceként
+    App\Repository\:
+        resource: "../src/Repository"
+        autowire: true
+        tags: [ "doctrine.repository_service" ]
