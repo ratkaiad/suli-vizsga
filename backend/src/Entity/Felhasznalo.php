@@ -15,6 +15,10 @@ use Doctrine\ORM\Mapping\Table;
 #[Table(name: 'felhasznalo')]
 class Felhasznalo extends RestEntity
 {
+    // rögzítjük a roleokat konstansként, mindig ezt használjuk! így a hibalehetőség zéró, hogy az értéket valahol rosszul adjuk meg
+    const string ROLE_VASARLO = 'vasarlo';
+    const string ROLE_ADMIN = 'admin';
+
     // a jelszó hash eléggé szenzitív információ, kizárjuk a szérializációból
     protected array $exclude = [
         'jelszo_hash'
@@ -109,18 +113,18 @@ class Felhasznalo extends RestEntity
     }
 
     /**
-     * @return string
+     * @return string|null
      */
-    public function getTelefon(): string
+    public function getTelefon(): ?string
     {
         return $this->telefon;
     }
 
     /**
-     * @param string $telefon
+     * @param string|null $telefon
      * @return Felhasznalo
      */
-    public function setTelefon(string $telefon): Felhasznalo
+    public function setTelefon(?string $telefon): Felhasznalo
     {
         $this->telefon = $telefon;
         return $this;
