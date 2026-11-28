@@ -13,7 +13,9 @@ final class RestResponse
 
     protected RequestStack $requestStack;
 
-    public function __construct() {}
+    public function __construct(RequestStack $requestStack) {
+        $this->requestStack = $requestStack;
+    }
 
     #[Required]
     public function initRestResponse(RequestStack $requestStack): void
@@ -21,7 +23,14 @@ final class RestResponse
        $this->requestStack = $requestStack;
     }
 
-    protected function render(array $data, int $code, ?string $error = null): array {
+    /**
+     * @param array|object $data
+     * @param int $code
+     * @param string|null $error
+     * @return array[]
+     */
+    protected function render(array|object $data, int $code, ?string $error = null): array {
+
         $response = [
             'meta' => [
                 'status' => $code,
@@ -43,13 +52,39 @@ final class RestResponse
         return $response;
     }
 
-    public function success(array $data, array $headers = [], int $code = Response::HTTP_OK): JsonResponse
+    /**
+     * @param array|object $data
+     * @param array $headers
+     * @param int $code
+     * @return JsonResponse
+     */
+    public function success(array|object $data, array $headers = [], int $code = Response::HTTP_OK): JsonResponse
     {
         return new JsonResponse($this->render($data, $code), $code, $headers);
     }
 
     public function error(string $error, array $headers = [], int $code = Response::HTTP_INTERNAL_SERVER_ERROR): JsonResponse {
         return new JsonResponse($this->render([], $code, $error), $code, $headers);
+    }
+
+    /**
+     * Shortcut metódus a forbidden visszatéréshez (A szerver tudja, ki vagy, de nincs jogod a művelethez.)
+     * @param array $headers
+     * @param int $code
+     * @return JsonResponse
+     */
+    public function forbidden(array $headers = [], int $code = Response::HTTP_FORBIDDEN): JsonResponse {
+        return new JsonResponse($this->render([], $code), $code, $headers);
+    }
+
+    /**
+     * Shortcut metódus a forbidden visszatéréshez (A szerver nem tudja ki vagy, nincs token, lejárt, stb)
+     * @param array $headers
+     * @param int $code
+     * @return JsonResponse
+     */
+    public function unauthorized(array $headers = [], int $code = Response::HTTP_UNAUTHORIZED): JsonResponse {
+        return new JsonResponse($this->render([], $code), $code, $headers);
     }
 
     /**
