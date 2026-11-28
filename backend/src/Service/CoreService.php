@@ -5,6 +5,7 @@ namespace App\Service;
 use Psr\Log\LoggerInterface;
 use Psr\Log\LogLevel;
 use Symfony\Component\DependencyInjection\ParameterBag\ParameterBagInterface;
+use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Contracts\Service\Attribute\Required;
 use Throwable;
 
@@ -49,18 +50,26 @@ class CoreService
     protected ParameterBagInterface $parameterBag;
 
     /**
+     * Lehet, hogy service-n belül is szükségünk lesz a requestek eléréséhez, ezt a request stackon keresztül megtehetjük
+     * @var RequestStack
+     */
+    protected RequestStack $requestStack;
+
+    /**
      * A Symfony DI miatt az osztályt mindenképpen inicializálnunk kell, ezt a required
      * annotációval fogjuk megtenni.
      *
      * @param Db $db
      * @param LoggerInterface $logger
      * @param ParameterBagInterface $parameterBag
+     * @param RequestStack $requestStack
      */
     #[Required]
-    public function initCoreServices(Db $db, LoggerInterface $logger, ParameterBagInterface $parameterBag): void
+    public function initCoreServices(Db $db, LoggerInterface $logger, ParameterBagInterface $parameterBag, RequestStack $requestStack): void
     {
         $this->db = $db;
         $this->parameterBag = $parameterBag;
+        $this->requestStack = $requestStack;
 
         // eltároljuk az összes loggert, ami érdekes lehet
         // jelenleg csak az app-ot használjuk, de egy ekkora projektnél simán képbe jöhet pl. a cron, command, stb.
