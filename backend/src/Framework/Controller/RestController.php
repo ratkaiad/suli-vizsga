@@ -7,17 +7,20 @@ use App\Framework\Http\RestResponse;
 use App\Service\AuthService;
 use App\Service\Db;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Contracts\Service\Attribute\Required;
+use Throwable;
 
 class RestController extends AbstractController {
 
     protected Db $db;
     protected RestResponse $restResponse;
-
     protected AuthService $authService;
-
     protected RequestFilters $requestFilters;
+
+    protected Request $request;
 
     /**
      * Az alap szolgáltatásainkat mindenképpen inicializálnunk kell. A required attributum
@@ -27,17 +30,20 @@ class RestController extends AbstractController {
      *
      * @param Db $db
      * @param AuthService $authService
-     * @param RestResponse $restResponse
      * @param RequestFilters $requestFilters
+     * @param RequestStack $requestStack
      * @return void
      */
     #[Required]
-    public function initRestController(Db $db, AuthService $authService, RestResponse $restResponse, RequestFilters $requestFilters): void
+    public function initRestController(Db $db, AuthService $authService, RequestFilters $requestFilters, RequestStack $requestStack): void
     {
         $this->db = $db;
         $this->authService = $authService;
-        $this->restResponse = $restResponse;
+
+        $this->restResponse = new RestResponse($requestStack);
+
         $this->requestFilters = $requestFilters;
+        $this->request = $requestStack->getCurrentRequest();
     }
 
     /**
@@ -46,6 +52,17 @@ class RestController extends AbstractController {
      */
     public function preAuth(): void {
 
+    }
+
+    /**
+     * Így központilag is le tudjuk kezelni a hibákat a kontrollereken belül. Mindig 500 errort adunk vissza,
+     * mert azt egyszerűbb egy interceptorral elkapni a másik oldalon is.
+     *
+     * @param Throwable $exception
+     * @return Response
+     */
+    protected function handleException(Throwable $exception): Response {
+        return $this->restResponse->error($exception->getMessage(), [], Response::HTTP_INTERNAL_SERVER_ERROR);
     }
 
     public function testAction(): Response {
