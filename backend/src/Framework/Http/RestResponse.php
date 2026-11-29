@@ -7,6 +7,9 @@ use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Contracts\Service\Attribute\Required;
 
+/**
+ * Ezt az osztályt a final-al véglegessé tesszük, hogy még véletlenül se származtathassuk tovább.
+ */
 final class RestResponse
 {
     protected static ?string $requestId = null;
