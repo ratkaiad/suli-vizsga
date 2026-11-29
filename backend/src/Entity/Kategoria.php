@@ -28,4 +28,58 @@ class Kategoria extends RestEntity
     #[Column(type: 'integer', nullable: false)]
     protected int $sorrend = 0;
 
+    /**
+     * @return string
+     */
+    public function getSlug(): string
+    {
+        return $this->slug;
+    }
+
+    /**
+     * @param string $slug
+     * @return Kategoria
+     */
+    public function setSlug(string $slug): Kategoria
+    {
+        $this->slug = $slug;
+        return $this;
+    }
+
+    /**
+     * @return string
+     */
+    public function getNev(): string
+    {
+        return $this->nev;
+    }
+
+    /**
+     * @param string $nev
+     * @return Kategoria
+     */
+    public function setNev(string $nev): Kategoria
+    {
+        $this->nev = $nev;
+        return $this;
+    }
+
+    /**
+     * @return int
+     */
+    public function getSorrend(): int
+    {
+        return $this->sorrend;
+    }
+
+    /**
+     * @param int $sorrend
+     * @return Kategoria
+     */
+    public function setSorrend(int $sorrend): Kategoria
+    {
+        $this->sorrend = $sorrend;
+        return $this;
+    }
+
 }
