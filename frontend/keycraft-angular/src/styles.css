@@ -289,10 +289,25 @@ a {
   background: var(--kc-bg);
   border-bottom: 1px solid var(--kc-keret);
 }
+
+.kc-fejlec .kc-tarto {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 64px;
+  max-width: 1200px;   /* Maximális szélesség nagy képernyőn */
+  width: 100%;         /* Kisebb kijelzőn kitölti a rendelkezésre álló helyet */
+  margin: 0 auto;      /* Ez rendezi vízszintesen középre a blokkot */
+  padding: 0 20px;     /* Biztonsági távolság mobilon, hogy ne érjen a széléhez */
+  box-sizing: border-box;
+}
+
 .kc-fejlec .navbar {
   padding-top: var(--kc-t3);
   padding-bottom: var(--kc-t3);
 }
+
 .kc-logo {
   display: inline-flex;
   align-items: center;
@@ -301,32 +316,72 @@ a {
   text-decoration: none;
   font-weight: 600;
   font-size: 1.25rem;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
 }
+
+.kc-fomenu {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 1;
+}
+
 .kc-logo:hover {
   color: var(--kc-szoveg);
 }
+
 .kc-logo img {
   width: 30px;
   height: 30px;
 }
+
 .kc-logo-pont {
   color: var(--kc-rez);
 }
+
+.kc-fejlec .kc-lista {
+  display: flex;
+  gap: 4px;
+  margin-right: auto;
+  list-style: none;
+  margin:0; 
+  padding:0;
+}
+
 .kc-fejlec .nav-link {
   color: var(--kc-szoveg);
   padding-left: var(--kc-t3) !important;
   padding-right: var(--kc-t3) !important;
   border-radius: var(--kc-radiusz);
 }
+
 .kc-fejlec .nav-link:hover {
   color: var(--kc-rez-vilagos);
 }
+
 .kc-fejlec .nav-link[aria-current='page'] {
   color: var(--kc-rez-vilagos);
 }
+
 .kc-kereso {
   max-width: 260px;
 }
+
+.kc-kereso input[type="text"], .kc-kereso input[type="search"] {
+    font: 400 15px / 1.4 var(--betu);
+    color: var(--kc-szoveg);
+    background: var(--kut);
+    border: 1px solid var(--kc-rez-vilagos);
+    border-radius: var(--kc-radiusz);
+    padding: 9px 12px;
+    min-height: 40px;
+    width: 100%;
+    transition: border-color var(--atm);
+}
+
 .kc-kosar-szam {
   font-family: var(--kc-mono);
 }
@@ -348,16 +403,32 @@ a {
 
 /* ---------- Lábléc ---------- */
 .kc-lablec {
+  color: var(--kc-halvany);
   border-top: 1px solid var(--kc-keret);
-  background: var(--kc-bg);
+  background: transparent;
   padding: var(--kc-t5) 0;
   font-size: 0.9375rem;
 }
+
 .kc-lablec a {
-  color: var(--kc-szoveg);
+  color: var(--kc-halvany);
 }
+
 .kc-lablec a:hover {
   color: var(--kc-rez-vilagos);
+  cursor: pointer;
+}
+
+.kc-lablec .kc-nav-flex {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: space-between;
+}
+
+.kc-lablec nav {    
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 4px 20px;
 }
 
 /* ---------- Gombok ---------- */
@@ -1370,4 +1441,81 @@ legend.kc-legend {
 }
 .kc-tabla-gorgeto {
   overflow-x: auto;
+}
+
+/* -- custom a nav teljesen eltérő CSS-t használ -- */
+
+/* Fejléc */
+.hamburger {
+  display: none;
+  margin-left: auto;
+  background: none;
+  border: 1px solid var(--keret-eros);
+  border-radius: var(--r);
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+}
+
+.hamburger span,
+.hamburger span::before,
+.hamburger span::after {
+  display: block;
+  width: 18px;
+  height: 1.5px;
+  background: var(--szoveg);
+  margin: 0 auto;
+  position: relative;
+  content: "";
+}
+
+.hamburger span::before {
+  position: absolute;
+  top: -6px;
+}
+
+.hamburger span::after {
+  position: absolute;
+  top: 6px;
+}
+
+@media (max-width: 991.98px) {
+  .hamburger {
+    display: block;
+  }
+
+  .kc-fejlec .kc-tarto {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .kc-fomenu {
+    display: none;
+    flex-basis: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    padding-bottom: 16px;
+  }
+
+  .kc-fomenu.nyitva {
+    display: flex;
+  }
+
+  .kc-fomenu .kc-lista {
+    flex-direction: column;
+    margin: 0;
+  }
+
+  .kc-nav-link {
+    min-height: 44px;
+    text-align: left;
+  }
+
+  .kc-nav-link[aria-current="page"] {
+    box-shadow: inset 2px 0 0 var(--rez);
+  }
+
+  .kc-kereso input {
+    width: 100%;
+  }
 }

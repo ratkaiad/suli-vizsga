@@ -1,0 +1,35 @@
+<header class="kc-fejlec">
+    <div class="kc-tarto">
+        <button type="button" class="kc-logo" aria-label="KeyCraft főoldal">
+            <svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true">
+                <rect x="2" y="2" width="36" height="36" rx="8" fill="none" stroke="#C97C4A" stroke-width="3"></rect>
+                <rect x="10.5" y="10.5" width="19" height="19" rx="4" fill="none" stroke="#C97C4A" stroke-width="1.5">
+                </rect>
+                <circle cx="25" cy="25" r="2.2" fill="#C97C4A"></circle>
+            </svg>
+            <span>KeyCraft<span class="kc-logo-pont">.</span>
+            </span>
+        </button>
+        <button type="button" class="hamburger" aria-expanded="false" aria-controls="fomenu" aria-label="Menü megnyitása">
+            <span></span>
+        </button>
+        <div class="kc-fejlec-nav">
+            <nav class="kc-fomenu" aria-label="Fő navigáció">
+                <ul class="kc-lista">
+                    <li><button type="button" class="nav-link" data-go="katalogus">Katalógus</button></li>
+                    <li><button type="button" class="nav-link" data-go="builder">Builder</button></li>
+                    <li><button type="button" class="nav-link" data-go="utmutato">Útmutató</button></li>
+                </ul>
+                <form class="kc-kereso" role="search" data-form="kereses">
+                    <label class="kc-rejtett" for="fejlec-kereso">Keresés a katalógusban</label>
+                    <input id="fejlec-kereso" type="search" name="q" placeholder="Keresés" maxlength="100" autocomplete="off" value="">
+                </form>
+                <ul class="kc-lista">
+                    <li><button type="button" class="nav-link" data-go="fiok">Fiók</button></li>
+                    <li><button type="button" class="nav-link" data-go="kosar">Kosár <span class="adat">(0)</span></button>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+</header>

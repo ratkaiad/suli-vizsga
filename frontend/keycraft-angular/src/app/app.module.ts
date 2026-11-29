@@ -3,6 +3,7 @@ import { BrowserModule } from '@angular/platform-browser';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { RouterModule, Routes } from '@angular/router';
 import { AppComponent } from './app.component';
+import { FejlecComponent, LablecComponent } from './partials';
 
 const routes: Routes = [
   {
@@ -20,7 +21,9 @@ const routes: Routes = [
 
 @NgModule({
   declarations: [
-    AppComponent
+    AppComponent,
+    FejlecComponent,
+    LablecComponent
   ],
   imports: [
     BrowserModule, 
