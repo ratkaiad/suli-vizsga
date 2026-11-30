@@ -1,0 +1,1 @@
+export * from './termek-kartya/termek-kartya.component';
