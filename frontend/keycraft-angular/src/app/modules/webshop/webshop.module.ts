@@ -4,13 +4,17 @@ import { RouterModule, Routes } from '@angular/router';
 
 import { WebshopComponent } from './webshop.component';
 import { FooldalComponent } from './pages';
+import { TermekKartyaComponent } from '../../components';
 
 @NgModule({
   declarations: [
     WebshopComponent,
 
     // saját oldalaink deklarációi
-    FooldalComponent
+    FooldalComponent,
+
+    // partialok, componentek és widgetek
+    TermekKartyaComponent
   ],
   imports: [
     CommonModule,
