@@ -49,5 +49,9 @@
         <h2 id="nepszeru-cim" class="mb-0">Népszerű termékek</h2>
         <a href="/katalogus.html">Összes termék</a>
     </div>
-    <div id="nepszeru" class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3" aria-live="polite"></div>
+    <div id="nepszeru" class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3" aria-live="polite">
+        @for (termek of nepszeruek(); track $index) {
+            <app-termek-kartya [termek]="termek"></app-termek-kartya>
+        }
+    </div>
 </section>
