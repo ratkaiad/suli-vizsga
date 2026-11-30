@@ -1445,6 +1445,17 @@ legend.kc-legend {
 
 /* -- custom a nav teljesen eltérő CSS-t használ -- */
 
+/* Linkek */
+a, a:visited {
+  color: var(--kc-halvany);
+  text-decoration: none;
+} 
+
+a:hover {
+  color: var(--kc-rez-vilagos);
+  cursor: pointer;
+}
+
 /* Fejléc */
 .hamburger {
   display: none;
